@@ -28,13 +28,11 @@ const PoseDetection = () => {
       const canvasCtx = canvas.getContext('2d');
       if (!canvasCtx) return;
 
-      // Очищаем canvas
       canvasCtx.clearRect(0, 0, canvas.width, canvas.height);
       canvasCtx.save()
       canvasCtx.scale(-1, 1); // Отражаем по горизонтали
       canvasCtx.translate(-canvas.width, 0); // Смещаем обратно
 
-      // Рисуем видео с камеры
       if (results.image) {
         canvasCtx.drawImage(results.image, 0, 0, canvas.width, canvas.height);
       }
@@ -64,7 +62,6 @@ const PoseDetection = () => {
       }
       else {r = 10;}
 
-      
 
       drawLandmarks(canvasCtx, a, {
         color: clr,
@@ -72,11 +69,7 @@ const PoseDetection = () => {
         radius: r
       });
 
-      
 
-       
-
-      // Рисуем landmarks позы
       if (peopleLandmarks) {
         drawConnectors(canvasCtx, peopleLandmarks, POSE_CONNECTIONS, {
           color: '#FFFFFF',

@@ -242,7 +242,7 @@ const PoseDetection = () => {
         padding: '10px 20px',
         borderRadius: '10px'
       }}>
-        Попадания: {hits}  Промахи: {misses}
+        Source: {hits}  Misses: {misses}
       </div>
 
       {!gameStarted ? (
@@ -264,7 +264,7 @@ const PoseDetection = () => {
             cursor: 'pointer',
             boxShadow: '0 4px 8px rgba(0, 0, 0, 0.3)'
           }}>
-            Начать игру
+            Start game
           </button>
         </div>
       ) : gameOver ? (
@@ -280,7 +280,7 @@ const PoseDetection = () => {
           padding: '20px',
           borderRadius: '15px'
         }}>
-          <h2 style={{ fontSize: '2rem', marginBottom: '20px' }}>Игра окончена! Ваш счет: {hits}</h2>
+          <h2 style={{ fontSize: '2rem', marginBottom: '20px' }}>Game over! Source: {hits}</h2>
           <button onClick={startGame} style={{
             padding: '15px 30px',
             fontSize: '1.5rem',
